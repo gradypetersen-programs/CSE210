@@ -13,13 +13,27 @@ public class BreathingActivity : Activity
         {
             Console.Clear();
             Console.Write("Breathe In ");
-            DisplayTimer(4);
+            DisplayTimer(4, end);
+
+            if (DateTime.Now >= end)
+            {
+                Console.WriteLine();
+                break;
+            }
+
             Console.WriteLine();
             Console.Write("Hold Your Breath ");
-            DisplayTimer(7);
+            DisplayTimer(7, end);
+
+            if (DateTime.Now >= end)
+            {
+                Console.WriteLine();
+                break;
+            }
+
             Console.WriteLine();
             Console.Write("Exhale ");
-            DisplayTimer(8);
+            DisplayTimer(8, end);
             Console.WriteLine();
         }
         DisplayEndMessage();

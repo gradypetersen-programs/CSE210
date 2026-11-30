@@ -56,15 +56,15 @@ public class ReflectingActivity : Activity
     public void StartActivity()
     {
         DisplayStartMessage();
+        DateTime end = DateTime.Now.AddSeconds(_duration);
         Console.WriteLine(_prompts[_random.Next(0, _prompts.Count)]);
         Console.Write("A few seconds to think... ");
-        DisplayTimer(10);
-        DateTime end = DateTime.Now.AddSeconds(_duration);
+        DisplayTimer(5, end);
         while (DateTime.Now < end)
         {
             Console.WriteLine();
             DisplayRandomQuestion();
-            PauseActivity(8);
+            PauseActivity(8, end);
         }
         Console.WriteLine();
         DisplayEndMessage();

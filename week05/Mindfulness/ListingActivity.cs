@@ -20,14 +20,14 @@ public class ListingActivity : Activity
     public void StartActivity()
     {
         DisplayStartMessage();
+        DateTime end = DateTime.Now.AddSeconds(_duration);
         Random random = new Random();
         Console.WriteLine(_prompts[random.Next(0, _prompts.Count)]);
         Console.Write("Think of a few ideas! ");
-        DisplayTimer(10);
+        DisplayTimer(5, end);
         Console.WriteLine();
         Console.WriteLine("List as many things as you can!");
 
-        DateTime end = DateTime.Now.AddSeconds(_duration);
         int counter = 0;
         while (DateTime.Now < end)
         {
